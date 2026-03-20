@@ -1,0 +1,237 @@
+:root {
+    --primary-color: #d1496a; /* ローズピンク */
+    --secondary-color: #f7d1d7; /* 淡いピンク */
+    --gold: #d4af37; /* ゴールド */
+    --bg-color: #fffafb; /* ほんのりピンクがかった白 */
+    --text-color: #4a343a; /* つややかなこげ茶色 */
+    --font-family: 'Shippori Mincho', serif;
+}
+
+body {
+    background-color: var(--secondary-color);
+    background-image: 
+        radial-gradient(circle at 10px 10px, rgba(255,255,255,0.4) 2px, transparent 2px),
+        radial-gradient(circle at 20px 20px, rgba(255,255,255,0.4) 2px, transparent 2px);
+    background-size: 40px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-family);
+    color: var(--text-color);
+}
+
+.container {
+    background-color: var(--bg-color);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(209, 73, 106, 0.3);
+    padding: 20px;
+    position: relative;
+    border: 3px double var(--primary-color);
+}
+
+.frame-border {
+    border: 1px inset var(--gold);
+    padding: 30px 20px;
+    border-radius: 5px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,250,251,0.9));
+}
+
+.frame-border::before, .frame-border::after {
+    content: "❀";
+    position: absolute;
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+.frame-border::before { top: 5px; left: 5px; }
+.frame-border::after { bottom: 5px; right: 5px; }
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.3);
+    letter-spacing: 2px;
+}
+
+.rose {
+    font-size: 1.4rem;
+    vertical-align: middle;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #9e8a8e;
+    margin-top: 10px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--secondary-color);
+    letter-spacing: 1px;
+}
+
+.input-area {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#todo-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 25px;
+    font-family: var(--font-family);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+    background-color: #fff;
+    box-shadow: inset 0 2px 5px rgba(209, 73, 106, 0.05);
+    transition: all 0.3s ease;
+}
+
+#todo-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(209, 73, 106, 0.2);
+}
+
+#todo-input::placeholder {
+    color: #d8c2c6;
+}
+
+#add-btn {
+    background: linear-gradient(135deg, #d1496a, #e6758f);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 25px;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(209, 73, 106, 0.3);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+#add-btn:hover {
+    background: linear-gradient(135deg, #e6758f, #d1496a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(209, 73, 106, 0.4);
+}
+
+.list-area ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.list-area li {
+    background-color: #fff;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.list-area li:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(209, 73, 106, 0.1);
+}
+
+.list-area li.completed {
+    background-color: #fafafa;
+    border-left-color: #ccc;
+    opacity: 0.7;
+}
+
+.list-area li.completed .todo-text {
+    text-decoration: line-through;
+    color: #a0a0a0;
+}
+
+.todo-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.check-btn {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: transparent;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin-right: 15px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.check-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.check-btn.completed {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.todo-text {
+    word-break: break-all;
+    font-size: 1.05rem;
+    transition: color 0.3s;
+}
+
+.delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #e0d0d4;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    color: var(--primary-color);
+    transform: rotate(90deg);
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.9); }
+}

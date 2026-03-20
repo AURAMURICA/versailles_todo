@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乙女のTODOリスト - Versailles Rose -</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts 読み込み（明朝体など） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="frame-border">
+            <header>
+                <h1><span class="rose">🌹</span> 乙女のTODOリスト <span class="rose">🌹</span></h1>
+                <p class="subtitle">〜 今日の貴女がこなすべき優雅な務め 〜</p>
+            </header>
+
+            <main>
+                <div class="input-area">
+                    <input type="text" id="todo-input" placeholder="新たな務めを記してくださいませ...">
+                    <button id="add-btn">追加</button>
+                </div>
+
+                <div class="list-area">
+                    <ul id="todo-list">
+                        <!-- ここにTODOリストが追加されます -->
+                    </ul>
+                </div>
+            </main>
+            
+            <footer>
+                <p>À votre service.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
